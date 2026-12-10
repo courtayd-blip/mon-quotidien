@@ -1,13 +1,1 @@
-MON QUOTIDIEN — Installation
-
-1. Décompressez le ZIP.
-2. Déposez le contenu du dossier sur Netlify (déploiement manuel par glisser-déposer).
-3. Ouvrez l'adresse Netlify dans Chrome sur votre Samsung.
-4. Menu ⋮ de Chrome > Installer l'application (ou Ajouter à l'écran d'accueil si Chrome ne propose pas l'installation).
-
-L'application fonctionne hors ligne après son premier chargement et stocke les données dans le navigateur de cet appareil.
-Faites régulièrement Réglages > Exporter mes données. L'import permet de restaurer une sauvegarde JSON.
-
-Fonctions incluses : tableau de bord, tâches, agenda local, lien vers Google Agenda, rappels enregistrés, listes, suivi des congés (lundi/mardi/jeudi/vendredi/samedi décomptés; mercredi et dimanche exclus), heures supplémentaires effectuées et récupérées.
-
-Limite actuelle : le lien Google Agenda ouvre le service Google dans un nouvel onglet. La synchronisation automatique bidirectionnelle avec le compte Google n'est pas activée dans cette version car elle nécessite une configuration d'autorisation Google dédiée.
+Mise à jour : ajout d'export ICS et d'ajout individuel à Google Agenda. Notifications navigateur disponibles lorsque l'application reste ouverte. Pour notifications fiables même application fermée, utiliser Google Agenda après import des événements. Remplace les fichiers du dépôt GitHub par ceux de ce dossier et attends la mise à jour GitHub Pages.
