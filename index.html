@@ -6,22 +6,92 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Mon Quotidien</title>
 <style>
-:root{--bg:#063b49;--panel:#075364;--panel2:#0b7180;--line:rgba(119,239,237,.38);--txt:#f2ffff;--muted:#b9eff0;--blue:#08a9b5;--cyan:#55f0e2;--green:#73e8ce;--orange:#ffd18a;--red:#ff8e9a;--radius:21px}
+:root{
+ --bg:#042f3b;--panel:#075364;--panel2:#0b7180;
+ --line:rgba(160,250,244,.42);--txt:#f4ffff;--muted:#bdeeed;
+ --blue:#12b9c3;--cyan:#65f4e7;--green:#8cebd5;
+ --orange:#ffd9a0;--red:#ff9eaa;--radius:22px
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 12% -8%,rgba(55,238,226,.34),transparent 38%),radial-gradient(ellipse at 95% 28%,rgba(14,183,199,.32),transparent 42%),radial-gradient(ellipse at 45% 110%,rgba(0,125,151,.55),transparent 48%),linear-gradient(145deg,#032f40 0%,#075365 48%,#087b83 100%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(165deg,transparent 0 42px,rgba(142,255,248,.025) 43px,transparent 45px 90px)}
-header{padding:22px 18px 14px;max-width:1100px;margin:auto}h1{font-size:26px;margin:0;font-weight:750;letter-spacing:-.6px;text-shadow:0 2px 18px rgba(80,244,235,.22)}.sub{color:var(--muted);margin-top:5px;font-size:13px}
-main{max-width:1100px;margin:auto;padding:0 14px 100px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.date{color:var(--cyan);font-size:13px}
-nav{display:flex;gap:7px;overflow:auto;padding:10px 0 16px;scrollbar-width:none}nav button{white-space:nowrap;background:rgba(4,66,79,.78);border:1px solid var(--line);color:var(--muted);padding:10px 13px;border-radius:13px;font-weight:650;backdrop-filter:blur(12px)}nav button.active{background:linear-gradient(135deg,#12b9c3,#087f91);border-color:#9cfff6;color:white;box-shadow:0 0 18px rgba(52,239,226,.25)}
-.panel{background:linear-gradient(145deg,rgba(9,111,126,.74),rgba(3,62,81,.82));border:1px solid rgba(133,247,240,.38);border-radius:var(--radius);padding:16px;margin:0 0 13px;box-shadow:0 12px 30px rgba(0,24,39,.22),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(16px)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.stat{padding:15px;border-radius:17px;background:linear-gradient(145deg,rgba(25,174,183,.27),rgba(3,69,87,.55));border:1px solid rgba(123,245,237,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}.stat span{font-size:12px;color:var(--muted)}
-h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
-button,.btn{cursor:pointer;border:1px solid rgba(170,255,249,.42);border-radius:13px;padding:11px 14px;background:linear-gradient(135deg,#16c6c7,#07899b);color:white;font-weight:650;font-size:14px;box-shadow:0 5px 16px rgba(0,28,44,.16)}button:active,.btn:active{transform:translateY(1px)}.secondary{background:rgba(5,91,108,.78);border:1px solid rgba(126,242,235,.38);color:var(--txt);box-shadow:none}.danger{background:#713e59;color:#ffe4eb}.smallbtn{padding:7px 10px;font-size:12px}
-input,textarea,select{width:100%;background:rgba(3,55,72,.88);color:var(--txt);border:1px solid rgba(123,231,231,.42);border-radius:11px;padding:11px;font:inherit;min-width:0}input:focus,textarea:focus,select:focus{outline:2px solid #65f5e8;border-color:transparent}label{display:block;color:#c5f3f1;font-size:12px;margin:10px 0 5px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.formgrid .full{grid-column:1/-1}
-.item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(131,229,226,.22)}.item:last-child{border:0}.item input[type=checkbox]{width:19px;height:19px;margin-top:2px;accent-color:#36e4d7}.itemtext{flex:1;min-width:0}.itemtext strong{display:block;overflow-wrap:anywhere}.itemtext small{color:var(--muted)}.done strong{text-decoration:line-through;color:#9bc9cb}.pill{font-size:11px;padding:4px 8px;border-radius:99px;background:rgba(30,190,194,.25);border:1px solid rgba(139,248,239,.3);color:#d9fffc}.empty{color:var(--muted);text-align:center;padding:20px 8px;font-size:13px}.hidden{display:none!important}.section{display:none}.section.active{display:block}.note{font-size:12px;color:var(--muted);line-height:1.5}.progress{height:8px;background:rgba(1,42,58,.8);border-radius:20px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#0cb4c0,#71fff0);width:0}
-footer{color:#9bcfd1;text-align:center;font-size:11px;padding:16px}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:auto}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 10% -8%,rgba(104,255,239,.42),transparent 36%),
+ radial-gradient(ellipse at 96% 18%,rgba(23,207,211,.34),transparent 39%),
+ radial-gradient(ellipse at 50% 110%,rgba(0,111,139,.62),transparent 48%),
+ linear-gradient(145deg,#022d3b 0%,#075365 46%,#087e86 100%);
+ color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:
+ repeating-linear-gradient(165deg,transparent 0 42px,rgba(190,255,250,.035) 43px,transparent 45px 90px),
+ radial-gradient(ellipse at 50% 0%,rgba(221,255,250,.07),transparent 65%)
+}
+header{padding:22px 18px 14px;max-width:1100px;margin:auto}
+h1{font-size:26px;margin:0;font-weight:780;letter-spacing:-.7px;text-shadow:0 2px 20px rgba(105,255,240,.3)}
+.sub{color:var(--muted);margin-top:5px;font-size:13px}
+main{max-width:1100px;margin:auto;padding:0 14px 100px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.date{color:var(--cyan);font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 0 16px;scrollbar-width:none}
+nav button{
+ white-space:nowrap;background:linear-gradient(145deg,rgba(9,91,107,.9),rgba(3,55,72,.88));
+ border:1px solid var(--line);color:var(--muted);padding:10px 13px;border-radius:14px;
+ font-weight:650;backdrop-filter:blur(14px)
+}
+nav button.active{
+ background:linear-gradient(135deg,#62f2e3 0%,#12b8c2 48%,#087d91 100%);
+ border-color:#c5fff7;color:#043c49;box-shadow:0 0 22px rgba(70,244,226,.34),inset 0 1px 0 rgba(255,255,255,.55)
+}
+.panel{
+ background:linear-gradient(145deg,rgba(10,119,132,.78),rgba(3,59,78,.86));
+ border:1px solid rgba(164,255,247,.42);border-radius:var(--radius);padding:16px;margin:0 0 13px;
+ box-shadow:0 14px 34px rgba(0,24,39,.27),inset 0 1px 0 rgba(255,255,255,.18);
+ backdrop-filter:blur(18px)
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.stat{
+ padding:15px;border-radius:18px;
+ background:linear-gradient(145deg,rgba(56,206,198,.31),rgba(3,67,84,.62));
+ border:1px solid rgba(165,255,246,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 7px 18px rgba(0,28,44,.12)
+}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 10px}
+.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+button,.btn{
+ cursor:pointer;border:1px solid rgba(190,255,249,.56);border-radius:14px;padding:11px 14px;
+ background:linear-gradient(135deg,#70f5e5 0%,#16c5c7 48%,#07899b 100%);
+ color:#033c49;font-weight:750;font-size:14px;
+ box-shadow:0 6px 17px rgba(0,28,44,.2),inset 0 1px 0 rgba(255,255,255,.5)
+}
+button:active,.btn:active{transform:translateY(1px)}
+.secondary{background:linear-gradient(145deg,rgba(7,103,119,.9),rgba(3,63,81,.9));border:1px solid rgba(151,247,239,.42);color:var(--txt);box-shadow:none}
+.danger{background:linear-gradient(145deg,#8b5269,#633d59);color:#fff0f4;border-color:rgba(255,190,208,.4)}
+.smallbtn{padding:7px 10px;font-size:12px}
+input,textarea,select{
+ width:100%;background:rgba(3,55,72,.9);color:var(--txt);border:1px solid rgba(143,240,235,.48);
+ border-radius:12px;padding:11px;font:inherit;min-width:0
+}
+input:focus,textarea:focus,select:focus{outline:2px solid #78fff0;border-color:transparent}
+label{display:block;color:#d0f8f4;font-size:12px;margin:10px 0 5px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.formgrid .full{grid-column:1/-1}
+.item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(151,240,233,.25)}
+.item:last-child{border:0}.item input[type=checkbox]{width:19px;height:19px;margin-top:2px;accent-color:#58eadc}
+.itemtext{flex:1;min-width:0}.itemtext strong{display:block;overflow-wrap:anywhere}
+.itemtext small{color:var(--muted)}.done strong{text-decoration:line-through;color:#a8d4d3}
+.pill{font-size:11px;padding:4px 8px;border-radius:99px;background:rgba(93,235,219,.2);border:1px solid rgba(174,255,246,.4);color:#e6fffb}
+.empty{color:var(--muted);text-align:center;padding:20px 8px;font-size:13px}
+.hidden{display:none!important}.section{display:none}.section.active{display:block}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.progress{height:9px;background:rgba(1,42,58,.82);border-radius:20px;overflow:hidden;margin-top:9px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#18c2c7,#9affed);width:0;border-radius:20px;box-shadow:0 0 12px rgba(102,255,233,.45)}
+footer{color:#a8dedd;text-align:center;font-size:11px;padding:16px}
+.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:auto}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}}
-.agenda-actions{display:flex;flex-direction:column;gap:15px;margin-top:5px}.agenda-actions button{width:100%;min-height:48px}@media(min-width:700px){.agenda-actions{max-width:420px}}
+.agenda-actions{display:flex;flex-direction:column;gap:15px;margin-top:5px}
+.agenda-actions button{width:100%;min-height:48px}
+@media(min-width:700px){.agenda-actions{max-width:420px}}
 </style></head>
 <body>
 <header><div class="topline"><div><h1>Mon Quotidien</h1><div class="sub">Ton espace personnel, simplement.</div></div><div class="date" id="today"></div></div></header>
@@ -30,7 +100,7 @@ footer{color:#9bcfd1;text-align:center;font-size:11px;padding:16px}.checkline{di
 <button class="active" data-tab="home">Accueil</button><button data-tab="tasks">Tâches</button><button data-tab="agenda">Agenda</button><button data-tab="reminders">Rappels</button><button data-tab="lists">Listes</button><button data-tab="leave">Mes congés</button><button data-tab="hours">Heures sup.</button><button data-tab="settings">Réglages</button>
 </nav>
 <section id="home" class="section active">
-<div class="panel"><div class="row between"><div><div class="muted" id="greeting">Bonjour !</div><h2 style="margin:4px 0">Voici ta journée</h2></div><span class="pill">Bleu nuit</span></div><div class="grid" style="margin-top:14px">
+<div class="panel"><div class="row between"><div><div class="muted" id="greeting">Bonjour !</div><h2 style="margin:4px 0">Voici ta journée</h2></div><span class="pill">Turquoise Lagon</span></div><div class="grid" style="margin-top:14px">
 <div class="stat"><small>Tâches à faire</small><strong id="statTasks">0</strong><span>à terminer</span></div><div class="stat"><small>Congés restants</small><strong id="statLeave">—</strong><span>jours</span></div><div class="stat"><small>Heures sup. disponibles</small><strong id="statHours">0 h</strong><span>solde actuel</span></div><div class="stat"><small>Événements à venir</small><strong id="statEvents">0</strong><span>dans ton agenda</span></div></div></div>
 <div class="two"><div class="panel"><h2>À faire aujourd'hui</h2><div id="todayTasks"></div><button class="secondary" onclick="showTab('tasks')">Voir mes tâches</button></div><div class="panel"><h2>Prochains rendez-vous</h2><div id="upcoming"></div><button class="secondary" onclick="showTab('agenda')">Ouvrir l'agenda</button></div></div>
 <div class="panel"><h2>Progression du jour</h2><div class="row between"><span class="muted">Tâches terminées</span><strong id="progressText">0 %</strong></div><div class="progress"><i id="progressBar"></i></div></div>
